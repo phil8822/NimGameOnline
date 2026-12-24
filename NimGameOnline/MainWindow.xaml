@@ -1,12 +1,135 @@
 ﻿<Window x:Class="NimGameOnline.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:NimGameOnline"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="NIM GAME"
+        Height="550"
+        Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0"
+                   Text="N I M"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,10,0,20"/>
+
+        <!-- Game board -->
+        <Grid Grid.Row="1">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Stack 1 -->
+            <StackPanel Grid.Column="0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom">
+
+                <StackPanel x:Name="Pile1Panel"
+                            VerticalAlignment="Bottom"/>
+
+                <TextBlock Text="Stack 1"
+                           FontSize="18"
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,0"/>
+            </StackPanel>
+
+            <!-- Stack 2 -->
+            <StackPanel Grid.Column="1"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom">
+
+                <StackPanel x:Name="Pile2Panel"
+                            VerticalAlignment="Bottom"/>
+
+                <TextBlock Text="Stack 2"
+                           FontSize="18"
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,0"/>
+            </StackPanel>
+
+            <!-- Stack 3 -->
+            <StackPanel Grid.Column="2"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom">
+
+                <StackPanel x:Name="Pile3Panel"
+                            VerticalAlignment="Bottom"/>
+
+                <TextBlock Text="Stack 3"
+                           FontSize="18"
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,0"/>
+            </StackPanel>
+
+        </Grid>
+
+        <!-- Player controls -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,20,0,10">
+
+            <TextBlock Text="Stack:"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+
+            <ComboBox x:Name="StackSelector"
+                      Width="70"
+                      SelectedIndex="0"
+                      Margin="0,0,20,0">
+
+                <ComboBoxItem Content="1"/>
+                <ComboBoxItem Content="2"/>
+                <ComboBoxItem Content="3"/>
+
+            </ComboBox>
+
+            <TextBlock Text="Remove:"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+
+            <TextBox x:Name="RemoveCount"
+                     Width="60"
+                     Text="1"
+                     Margin="0,0,20,0"/>
+
+            <Button x:Name="MoveButton"
+                    Content="Make Move"
+                    Width="110"
+                    Height="30"
+                    Click="MoveButton_Click"/>
+
+            <Button x:Name="NewGameButton"
+                    Content="New Game"
+                    Width="110"
+                    Height="30"
+                    Margin="15,0,0,0"
+                    Click="NewGameButton_Click"/>
+
+        </StackPanel>
+
+        <!-- Status -->
+        <TextBlock Grid.Row="3"
+                   x:Name="StatusText"
+                   Text="Your turn."
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   TextAlignment="Center"
+                   Margin="0,15,0,10"/>
 
     </Grid>
 </Window>
