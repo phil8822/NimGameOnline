@@ -1,0 +1,228 @@
+﻿@page "/"
+@using NimGameWeb
+
+<PageTitle>NIM GAME</PageTitle>
+
+<div class="nim-container">
+
+    <h1>N I M</h1>
+
+    <div class="game-board">
+
+        @for (int pile = 0; pile < 3; pile++)
+        {
+            int pileIndex = pile;
+
+            <div class="pile-container">
+
+                <div class="pile">
+
+                    @for (int i = 0; i < piles[pileIndex]; i++)
+                    {
+                        <div class="nim-block"
+                             style="background-color:@colors[pileIndex]">
+                        </div>
+                    }
+
+                </div>
+
+                <div class="pile-label">
+                    Stack @(pileIndex + 1)
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <div class="controls">
+
+        <label>Stack:</label>
+
+        <select @bind="selectedStack">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </select>
+
+        <label>Remove:</label>
+
+        <input type="number"
+               min="1"
+               max="7"
+               @bind="removeCount" />
+
+        <button @onclick="MakeMove"
+                disabled="@gameOver">
+            Make Move
+        </button>
+
+        <button @onclick="NewGame">
+            New Game
+        </button>
+
+    </div>
+
+    <div class="status">
+        @status
+    </div>
+
+</div>
+
+<style>
+    .nim-container {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #f5f5f5;
+        border-radius: 12px;
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+
+    .nim-container h1 {
+        font-size: 36px;
+        margin-bottom: 30px;
+    }
+
+    .game-board {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-end;
+        height: 300px;
+        margin-bottom: 30px;
+    }
+
+    .pile-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pile {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 240px;
+    }
+
+    .nim-block {
+        width: 80px;
+        height: 25px;
+        margin: 2px;
+        border: 1px solid black;
+        border-radius: 3px;
+    }
+
+    .pile-label {
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .controls select,
+    .controls input {
+        width: 70px;
+        padding: 6px;
+    }
+
+    .controls button {
+        padding: 8px 16px;
+        cursor: pointer;
+    }
+
+    .status {
+        font-size: 18px;
+        font-weight: bold;
+        min-height: 30px;
+    }
+</style>
+
+@code {
+    private NimGame game = new NimGame();
+
+    private int[] piles = new int[3];
+
+    private int selectedStack = 1;
+    private int removeCount = 1;
+
+    private bool gameOver = false;
+
+    private string status = "Your turn.";
+
+    private readonly string[] colors =
+    {
+        "steelblue",
+        "forestgreen",
+        "darkorange"
+    };
+
+    protected override void OnInitialized()
+    {
+        UpdateBoard();
+    }
+
+    private void UpdateBoard()
+    {
+        piles = game.Piles;
+        gameOver = game.IsGameOver;
+    }
+
+    private void MakeMove()
+    {
+        if (gameOver)
+            return;
+
+        if (!game.PlayerMove(selectedStack, removeCount))
+        {
+            status = "Invalid move. Try again.";
+            return;
+        }
+
+        UpdateBoard();
+
+        if (game.IsGameOver)
+        {
+            status = "You took the last object. Computer wins!";
+            return;
+        }
+
+        var move = game.ComputerMove();
+
+        UpdateBoard();
+
+        if (game.IsGameOver)
+        {
+            status =
+                $"Computer removed {move.Amount} from stack " +
+                $"{move.Stack} and lost. You win!";
+        }
+        else
+        {
+            status =
+                $"Computer removed {move.Amount} from stack " +
+                $"{move.Stack}. Your turn.";
+        }
+    }
+
+    private void NewGame()
+    {
+        game.Restart();
+
+        selectedStack = 1;
+        removeCount = 1;
+
+        status = "New game. Your turn.";
+
+        UpdateBoard();
+    }
+}
