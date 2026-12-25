@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace NimGameOnline
+namespace NimGameWPF
 {
     public partial class MainWindow : Window
     {
@@ -71,7 +71,7 @@ namespace NimGameOnline
 
             DrawBoard();
 
-            // In misère Nim, taking the last object loses.
+            // In mis�re Nim, taking the last object loses.
             if (game.IsGameOver)
             {
                 StatusText.Text =

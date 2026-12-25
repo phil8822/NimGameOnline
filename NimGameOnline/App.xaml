@@ -1,7 +1,7 @@
-﻿<Application x:Class="NimGameOnline.App"
+<Application x:Class="NimGameWPF.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:NimGameOnline"
+             xmlns:local="clr-namespace:NimGameWPF"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
          
