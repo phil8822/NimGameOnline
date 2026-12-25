@@ -19,8 +19,13 @@
 
                     @for (int i = 0; i < piles[pileIndex]; i++)
                     {
-                        <div class="nim-block"
-                             style="background-color:@(pileIndex == markedPile && i < markedCount ? MarkedColor : colors[pileIndex])">
+                        int tileIndex = i;
+
+                        <div class="nim-block @(busy || gameOver ? "" : "clickable")"
+                             style="background-color:@TileColor(pileIndex, tileIndex)"
+                             @onclick="() => MakeMove(pileIndex + 1, tileIndex + 1)"
+                             @onmouseover="() => SetHover(pileIndex, tileIndex)"
+                             @onmouseout="ClearHover">
                         </div>
                     }
 
@@ -34,30 +39,19 @@
 
     </div>
 
+    <div class="hint">
+        Click on a tile to remove tiles from the respective stack
+        (the clicked tile and all tiles above it).
+    </div>
+
     <div class="controls">
 
-        <label>Stack:</label>
-
-        <select @bind="selectedStack">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-        </select>
-
-        <label>Remove:</label>
-
-        <input type="number"
-               min="1"
-               max="7"
-               @bind="removeCount" />
-
-        <button @onclick="MakeMove"
-                disabled="@(gameOver || busy)">
-            Make Move
+        <button @onclick="() => NewGame(false)" disabled="@busy">
+            New game - Player starts
         </button>
 
-        <button @onclick="NewGame">
-            New Game
+        <button @onclick="() => NewGame(true)" disabled="@busy">
+            New game - Computer starts
         </button>
 
     </div>
@@ -113,6 +107,16 @@
         border-radius: 3px;
     }
 
+    .nim-block.clickable {
+        cursor: pointer;
+    }
+
+    .hint {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 15px;
+    }
+
     .pile-label {
         margin-top: 10px;
         font-size: 18px;
@@ -149,6 +153,10 @@
 @code {
     private const double MoveDelaySeconds = 0.8;
     private const string MarkedColor = "gray";
+    private const string HoverColor = "lightskyblue";
+
+    private int hoverPile = -1;
+    private int hoverIndex = -1;
 
     private int markedPile = -1;
     private int markedCount = 0;
@@ -156,10 +164,8 @@
     private NimGame game = new NimGame();
 
     private int[] piles = new int[3];
-    private int selectedStack = 1;
-    private int removeCount = 1;
 
-    private bool gameOver = false;
+    private bool gameOver;
     private bool busy = false;
 
     private string status = "Your turn.";
@@ -182,21 +188,46 @@
         gameOver = game.IsGameOver;
     }
 
-    private async Task MakeMove()
+    private string TileColor(int pile, int tile)
+    {
+        if (pile == markedPile && tile < markedCount)
+            return MarkedColor;
+
+        if (!busy && !gameOver && pile == hoverPile && tile <= hoverIndex)
+            return HoverColor;
+
+        return colors[pile];
+    }
+
+    private void SetHover(int pile, int tile)
+    {
+        hoverPile = pile;
+        hoverIndex = tile;
+    }
+
+    private void ClearHover()
+    {
+        hoverPile = -1;
+        hoverIndex = -1;
+    }
+
+    private async Task MakeMove(int stack, int amount)
     {
         if (gameOver || busy)
             return;
 
+        ClearHover();
+
         var before = (int[])game.Piles.Clone();
 
-        if (!game.PlayerMove(selectedStack, removeCount))
+        if (!game.PlayerMove(stack, amount))
         {
             status = "Invalid move. Try again.";
             return;
         }
 
         busy = true;
-        await ShowRemoval(before, selectedStack - 1, removeCount);
+        await ShowRemoval(before, stack - 1, amount);
 
         if (game.IsGameOver)
         {
@@ -244,19 +275,35 @@
         StateHasChanged();
     }
 
-    private void NewGame()
+    private async Task NewGame(bool computerStarts)
     {
         game.Restart();
 
         busy = false;
         markedPile = -1;
         markedCount = 0;
-
-        selectedStack = 1;
-        removeCount = 1;
+        ClearHover();
 
         status = "New game. Your turn.";
 
         UpdateBoard();
+
+        if (!computerStarts)
+            return;
+
+        busy = true;
+        status = "Computer is thinking...";
+        StateHasChanged();
+
+        var before = (int[])game.Piles.Clone();
+        var move = game.ComputerOpeningMove();
+
+        await ShowRemoval(before, move.Stack - 1, move.Amount);
+
+        status =
+            $"Computer removed {move.Amount} from stack " +
+            $"{move.Stack}. Your turn.";
+
+        busy = false;
     }
 }

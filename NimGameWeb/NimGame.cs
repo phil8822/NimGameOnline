@@ -109,6 +109,23 @@ namespace NimGameWeb
             return (stack, amount);
         }
 
+        public (int Stack, int Amount) ComputerOpeningMove()
+        {
+            int stack;
+            int amount;
+
+            do
+            {
+                stack = random.Next(1, 4);
+                amount = random.Next(1, 3);
+            }
+            while (amount > reg[stack - 1]);
+
+            reg[stack - 1] -= amount;
+
+            return (stack, amount);
+        }
+
         private void WinPos()
         {
             int nreal = 0;
