@@ -1,4 +1,5 @@
 To Do list
 
-New Game button - two buttons, player starts or computer starts
+
+Remove Home, Counter, Weather from web display
 Delete whole WPF project and it's rename problem
