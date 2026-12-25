@@ -27,8 +27,7 @@
                 </div>
 
                 <div class="pile-label">
-                    Stack @(pileIndex + 1)
-                </div>
+                    Stack @(pileIndex + 1) - @piles[pileIndex]                </div>
 
             </div>
         }
@@ -53,7 +52,7 @@
                @bind="removeCount" />
 
         <button @onclick="MakeMove"
-                disabled="@gameOver">
+                disabled="@(gameOver || busy)">
             Make Move
         </button>
 
@@ -148,14 +147,16 @@
 </style>
 
 @code {
+    private const double MoveDelaySeconds = 1.5;
+
     private NimGame game = new NimGame();
 
     private int[] piles = new int[3];
-
     private int selectedStack = 1;
     private int removeCount = 1;
 
     private bool gameOver = false;
+    private bool busy = false;
 
     private string status = "Your turn.";
 
@@ -177,9 +178,9 @@
         gameOver = game.IsGameOver;
     }
 
-    private void MakeMove()
+    private async Task MakeMove()
     {
-        if (gameOver)
+        if (gameOver || busy)
             return;
 
         if (!game.PlayerMove(selectedStack, removeCount))
@@ -195,6 +196,12 @@
             status = "You took the last object. Computer wins!";
             return;
         }
+
+        busy = true;
+        status = "Computer is thinking...";
+        StateHasChanged();
+
+        await Task.Delay(TimeSpan.FromSeconds(MoveDelaySeconds));
 
         var move = game.ComputerMove();
 
@@ -212,11 +219,19 @@
                 $"Computer removed {move.Amount} from stack " +
                 $"{move.Stack}. Your turn.";
         }
+
+        StateHasChanged();
+
+        await Task.Delay(TimeSpan.FromSeconds(MoveDelaySeconds));
+
+        busy = false;
     }
 
     private void NewGame()
     {
         game.Restart();
+
+        busy = false;
 
         selectedStack = 1;
         removeCount = 1;
