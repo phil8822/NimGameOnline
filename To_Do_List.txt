@@ -1,5 +1,5 @@
 To Do list
+----------
 
-
-Flesh out Background  
+On cell phone - whites space at top
 Delete whole WPF project and it's rename problem

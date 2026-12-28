@@ -4,4 +4,5 @@
   </Folder>
   <Project Path="NimGameOnline/NimGameWPF.csproj" />
   <Project Path="NimGameWeb/NimGameWeb.csproj" />
+  <Project Path="NimVisitorLogger/NimVisitorLogger.csproj" Id="80e155ba-8d53-4030-84d9-44ac1d8489e7" />
 </Solution>
