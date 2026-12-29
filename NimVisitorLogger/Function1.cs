@@ -105,19 +105,9 @@ public class Function1
                 45).Value = ipAddress;
 
             await command.ExecuteNonQueryAsync();
-
-            return new OkObjectResult(new
-            {
-                recorded = true,
-
-                clientIp =
-                    req.Headers["CLIENT-IP"].ToString(),
-
-                originalFor =
-                    req.Headers["X-Original-For"].ToString()
-            });
-
-
+            
+            return new OkObjectResult(
+                new { recorded = true });
         }
         catch (SqlException ex)
         {
