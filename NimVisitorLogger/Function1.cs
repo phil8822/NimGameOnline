@@ -42,11 +42,6 @@ public class Function1
             return new StatusCodeResult(403);
         }
 
-        //=================================
-        return new OkObjectResult(
-            new { message = "Azure Function is running" });
-        //=================================
-
         string? connectionString =
             Environment.GetEnvironmentVariable(
                 "NIM_SQL_CONNECTION");
@@ -84,6 +79,11 @@ public class Function1
                 new SqlConnection(connectionString);
 
             await connection.OpenAsync();
+
+            //----------------------------------------------
+            return new OkObjectResult(
+                new { message = "Azure SQL connection successful" });
+            //----------------------------------------------
 
             const string sql = """
                 INSERT INTO dbo.NimVisits
