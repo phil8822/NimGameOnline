@@ -112,10 +112,7 @@ public class Function1
             return new OkObjectResult(new
             {
                 recorded = true,
-                xForwardedForPresent =
-                req.Headers.ContainsKey("X-Forwarded-For"),
-                xAzureClientIpPresent =
-                req.Headers.ContainsKey("X-Azure-ClientIP")
+                headerNames = req.Headers.Keys.OrderBy(k => k).ToArray()
             });
 
         }
