@@ -106,14 +106,17 @@ public class Function1
 
             await command.ExecuteNonQueryAsync();
 
-            //return new OkObjectResult(
-            //    new { recorded = true });
-
             return new OkObjectResult(new
             {
                 recorded = true,
-                headerNames = req.Headers.Keys.OrderBy(k => k).ToArray()
+
+                clientIp =
+                    req.Headers["CLIENT-IP"].ToString(),
+
+                originalFor =
+                    req.Headers["X-Original-For"].ToString()
             });
+
 
         }
         catch (SqlException ex)
