@@ -54,6 +54,15 @@ public class Function1
             return new StatusCodeResult(503);
         }
 
+        // DIAGNOSTIC: Check which forwarded IP headers are available.
+        _logger.LogInformation(
+            "X-Forwarded-For present: {Present}",
+            req.Headers.ContainsKey("X-Forwarded-For"));
+
+        _logger.LogInformation(
+            "X-Azure-ClientIP present: {Present}",
+            req.Headers.ContainsKey("X-Azure-ClientIP"));
+
         // Use the connection address supplied by the hosting
         // infrastructure, rather than trusting a client-supplied
         // IP address in the request body.
