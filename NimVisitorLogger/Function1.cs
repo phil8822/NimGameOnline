@@ -106,8 +106,18 @@ public class Function1
 
             await command.ExecuteNonQueryAsync();
 
-            return new OkObjectResult(
-                new { recorded = true });
+            //return new OkObjectResult(
+            //    new { recorded = true });
+
+            return new OkObjectResult(new
+            {
+                recorded = true,
+                xForwardedForPresent =
+                req.Headers.ContainsKey("X-Forwarded-For"),
+                xAzureClientIpPresent =
+                req.Headers.ContainsKey("X-Azure-ClientIP")
+            });
+
         }
         catch (SqlException ex)
         {
