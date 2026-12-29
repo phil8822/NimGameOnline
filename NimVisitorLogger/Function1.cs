@@ -80,11 +80,6 @@ public class Function1
 
             await connection.OpenAsync();
 
-            //----------------------------------------------
-            return new OkObjectResult(
-                new { message = "Azure SQL connection successful" });
-            //----------------------------------------------
-
             const string sql = """
                 INSERT INTO dbo.NimVisits
                     (IPAddress, EventType)
